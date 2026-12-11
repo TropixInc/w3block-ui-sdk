@@ -7,8 +7,10 @@ import { AxiosResponse } from 'axios';
 
 
 import { PixwayPaginatedResponse } from '../interfaces/PixwayPaginatedResponse';
+import { shouldWritePageToUrl } from '../utils/paginationUrl';
 
 import { UseQueryResult } from '@tanstack/react-query';
+import { usePixwaySession } from './usePixwaySession';
 import { QueryConfig, usePrivateQuery } from './usePrivateQuery';
 import { useRouterConnect } from './useRouterConnect';
 import { usePublicQuery } from './usePublicQuery';
@@ -70,6 +72,7 @@ export const usePaginatedQuery = <QueryData>(
   PaginatedQueryConfig & QueryConfig<any, any, any> = {}
 ): usePaginatedQueryReturnValue<QueryData> => {
   const router = useRouterConnect();
+  const { status: sessionStatus } = usePixwaySession();
   const [totalPages, setTotalPages] = useState(1);
 
   const getUrlPageParam = () => {
@@ -112,7 +115,10 @@ export const usePaginatedQuery = <QueryData>(
   ];
 
   useEffect(() => {
-    if (!disableUrl && page !== undefined) {
+    if (
+      shouldWritePageToUrl({ disableUrl, page, isPublicApi, sessionStatus }) &&
+      page !== undefined
+    ) {
       const url = buildUrlWithPage(page);
       const urlPage = getUrlPageParam();
       if (urlPage) {
