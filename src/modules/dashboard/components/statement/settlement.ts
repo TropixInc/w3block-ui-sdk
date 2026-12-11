@@ -10,7 +10,18 @@
 // simulação determinística por id, marcada como simulada na tela.
 // ---------------------------------------------------------------------------
 
-export const STATEMENT_MOCK_FALLBACK = true;
+/**
+ * Turns the settlement marking of the statement screens on. Off until the Key
+ * API links a statement entry to the withdraw that paid it: nothing about
+ * settlement is read from the API or shown, and the "Repasse" column is hidden.
+ */
+export const STATEMENT_SETTLEMENT_ENABLED = false;
+
+/**
+ * Simulates the settlement to demonstrate the screens without the API. Only
+ * applies with the marking on, and must stay off in a release.
+ */
+export const STATEMENT_MOCK_FALLBACK = false;
 
 export type Settlement = 'pending' | 'in_withdraw' | 'paid' | 'refused';
 
@@ -106,12 +117,14 @@ interface ResolveArgs {
  * vesting nunca tem repasse ("aguardando liberação"). Liberado: usa o campo
  * da API se existir; senão, a simulação (se ligada); senão, nada.
  */
-export const resolveSettlement = ({
-  id,
-  item,
-  released,
-  releasedAt,
-}: ResolveArgs): SettlementPresentation | null => {
+export const resolveSettlement = (
+  { id, item, released, releasedAt }: ResolveArgs,
+  {
+    enabled = STATEMENT_SETTLEMENT_ENABLED,
+    mock = STATEMENT_MOCK_FALLBACK,
+  }: { enabled?: boolean; mock?: boolean } = {}
+): SettlementPresentation | null => {
+  if (!enabled) return null;
   if (!released) {
     return { key: 'locked', color: 'gray', isMock: false };
   }
@@ -122,7 +135,7 @@ export const resolveSettlement = ({
         withdrawId: item?.withdrawId ?? null,
         withdrawPaidAt: item?.withdrawPaidAt ?? null,
       }
-    : STATEMENT_MOCK_FALLBACK
+    : mock
     ? mockSettlementFor(id, releasedAt)
     : null;
   if (!source) return null;

@@ -3,7 +3,10 @@ import { W3blockAPI } from '../../shared/enums/W3blockAPI';
 import { useAxios } from '../../shared/hooks/useAxios';
 import { useCompanyConfig } from '../../shared/hooks/useCompanyConfig';
 import { usePrivateQuery } from '../../shared/hooks/usePrivateQuery';
-import { WithdrawStatus } from '../../shared/utils/withdrawStatus';
+import {
+  toWithdrawStatusFilter,
+  WithdrawStatus,
+} from '../../shared/utils/withdrawStatus';
 
 export interface UserWithdraw {
   id: string;
@@ -32,8 +35,9 @@ export interface UserWithdrawsResponse {
 }
 
 /**
- * GETs a withdraw list. Older Key API versions answer 400 to `status[]`;
- * in that case the same page is fetched without the filter and flagged.
+ * GETs a withdraw list. Statuses the API does not know are left out of the
+ * filter. Older Key API versions answer 400 to `status[]`; in that case the
+ * same page is fetched without the filter and flagged.
  */
 export const fetchWithdrawList = async <T extends UserWithdrawsResponse>(
   axios: {
@@ -50,9 +54,14 @@ export const fetchWithdrawList = async <T extends UserWithdrawsResponse>(
     const { data } = await axios.get(url, { params });
     return { ...data, filteredByServer: true };
   }
+  const known = toWithdrawStatusFilter(status);
+  if (!known.length) {
+    const { data } = await axios.get(url, { params });
+    return { ...data, filteredByServer: false };
+  }
   try {
     const { data } = await axios.get(url, {
-      params: { ...params, status: [...status] },
+      params: { ...params, status: known },
     });
     return { ...data, filteredByServer: true };
   } catch (error) {

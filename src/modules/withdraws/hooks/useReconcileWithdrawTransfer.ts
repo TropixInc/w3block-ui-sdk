@@ -1,11 +1,11 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
+import { invalidateWithdrawQueries } from '../../auth/utils/invalidateWithdrawQueries';
 import { PixwayAPIRoutes } from '../../shared/enums/PixwayAPIRoutes';
 import { W3blockAPI } from '../../shared/enums/W3blockAPI';
 import { useAxios } from '../../shared/hooks/useAxios';
 import { useCompanyConfig } from '../../shared/hooks/useCompanyConfig';
 import { Withdraw } from '../interfaces';
-import { invalidateWithdrawQueries } from '../utils/invalidateWithdrawQueries';
 
 /**
  * Reconsulta o Pix no provedor e atualiza o saque
