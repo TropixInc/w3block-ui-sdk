@@ -43,6 +43,23 @@ npm dev:watch
 yarn dev:watch
 ```
 
+## Verificações
+
+O workflow `ci` roda estas verificações em todo pull request, inclusive os do Dependabot. Para rodar localmente:
+
+```bash
+yarn check:types     # tipos
+yarn test            # testes unitários (arquivos *.test.ts)
+yarn build           # build de produção
+yarn check:package   # confere o pacote gerado em dist/
+```
+
+O `check:package` confere três coisas no build: se todo arquivo citado em `exports` no `package.json` existe, se cada entrada carrega sem erro, e se os nomes exportados por cada entrada são os registrados em `scripts/package-api.json`. Quando a mudança na API pública for intencional (um export novo, removido ou renomeado), atualize o registro e inclua o arquivo no commit:
+
+```bash
+node scripts/check-package.mjs --update
+```
+
 ## Processo de release
 
 A release hoje em dia pode ser feita para staging em formato beta ou para produção.

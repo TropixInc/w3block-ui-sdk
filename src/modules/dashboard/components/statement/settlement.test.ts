@@ -2,11 +2,16 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 import {
+  STATEMENT_MOCK_FALLBACK,
+  STATEMENT_SETTLEMENT_ENABLED,
   formatPoints,
   isReleased,
   mockSettlementFor,
   resolveSettlement,
 } from './settlement';
+
+const ON = { enabled: true, mock: false };
+const SIMULATED = { enabled: true, mock: true };
 
 const DAY = 24 * 60 * 60 * 1000;
 const daysAgo = (days: number) => new Date(Date.now() - days * DAY);
@@ -70,28 +75,57 @@ describe('mockSettlementFor', () => {
   });
 });
 
+describe('settlement marking in a release', () => {
+  // The Key API does not link a statement entry to a withdraw yet. Turning
+  // these on is part of shipping the automatic withdraws, not before.
+  it('is off and does not simulate', () => {
+    assert.equal(STATEMENT_SETTLEMENT_ENABLED, false);
+    assert.equal(STATEMENT_MOCK_FALLBACK, false);
+  });
+  it('shows nothing by default, whatever the API sends', () => {
+    const paid = {
+      settlement: 'paid' as const,
+      withdrawId: 'w1',
+      withdrawPaidAt: iso(daysAgo(1)),
+    };
+    const base = { id: 'x', item: paid, releasedAt: iso(daysAgo(9)) };
+    assert.equal(resolveSettlement({ ...base, released: true }), null);
+    assert.equal(resolveSettlement({ ...base, released: false }), null);
+    assert.equal(
+      resolveSettlement({ ...base, item: {}, released: true }),
+      null
+    );
+  });
+});
+
 describe('resolveSettlement', () => {
   it('locks rows that have not been released yet, regardless of the API', () => {
-    const result = resolveSettlement({
-      id: 'x',
-      item: {
-        settlement: 'paid',
-        withdrawId: 'w1',
-        withdrawPaidAt: iso(daysAgo(1)),
+    const result = resolveSettlement(
+      {
+        id: 'x',
+        item: {
+          settlement: 'paid',
+          withdrawId: 'w1',
+          withdrawPaidAt: iso(daysAgo(1)),
+        },
+        released: false,
+        releasedAt: iso(daysAgo(-5)),
       },
-      released: false,
-      releasedAt: iso(daysAgo(-5)),
-    });
+      ON
+    );
     assert.deepEqual(result, { key: 'locked', color: 'gray', isMock: false });
   });
   it('prefers the API fields and is not flagged as mock', () => {
     const paidAt = iso(daysAgo(2));
-    const result = resolveSettlement({
-      id: 'x',
-      item: { settlement: 'paid', withdrawId: 'w1', withdrawPaidAt: paidAt },
-      released: true,
-      releasedAt: iso(daysAgo(9)),
-    });
+    const result = resolveSettlement(
+      {
+        id: 'x',
+        item: { settlement: 'paid', withdrawId: 'w1', withdrawPaidAt: paidAt },
+        released: true,
+        releasedAt: iso(daysAgo(9)),
+      },
+      ON
+    );
     assert.equal(result?.key, 'paid');
     assert.equal(result?.color, 'green');
     assert.equal(result?.paidAt, paidAt);
@@ -101,26 +135,33 @@ describe('resolveSettlement', () => {
   it('maps every API status to a pill', () => {
     const base = { id: 'x', released: true, releasedAt: iso(daysAgo(9)) };
     assert.equal(
-      resolveSettlement({ ...base, item: { settlement: 'in_withdraw' } })
+      resolveSettlement({ ...base, item: { settlement: 'in_withdraw' } }, ON)
         ?.color,
       'blue'
     );
     assert.equal(
-      resolveSettlement({ ...base, item: { settlement: 'refused' } })?.color,
+      resolveSettlement({ ...base, item: { settlement: 'refused' } }, ON)
+        ?.color,
       'red'
     );
     assert.equal(
-      resolveSettlement({ ...base, item: { settlement: 'pending' } })?.color,
+      resolveSettlement({ ...base, item: { settlement: 'pending' } }, ON)
+        ?.color,
       'amber'
     );
   });
-  it('falls back to the simulation and flags it when the API has no settlement', () => {
-    const result = resolveSettlement({
-      id: 'x',
-      item: {},
-      released: true,
-      releasedAt: iso(daysAgo(30)),
-    });
+  it('shows nothing for a released row when the API has no settlement', () => {
+    const result = resolveSettlement(
+      { id: 'x', item: {}, released: true, releasedAt: iso(daysAgo(30)) },
+      ON
+    );
+    assert.equal(result, null);
+  });
+  it('simulates and flags it only when the simulation is asked for', () => {
+    const result = resolveSettlement(
+      { id: 'x', item: {}, released: true, releasedAt: iso(daysAgo(30)) },
+      SIMULATED
+    );
     assert.equal(result?.isMock, true);
     assert.equal(result?.key, 'paid');
   });
