@@ -44,8 +44,11 @@ jobs:
         with:
           node-version: 18
           registry-url: 'https://npm.pkg.github.com'
+      # Install the versions recorded in yarn.lock, the same ones the `ci`
+      # workflow tests. `npm install` does not read yarn.lock, so it resolved
+      # every dependency again at release time.
       - name: Install modules
-        run: npm install --force
+        run: yarn install --frozen-lockfile --ignore-engines
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NODE_GITHUB_TOKEN }}
       - name: Build
