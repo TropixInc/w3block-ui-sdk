@@ -9,6 +9,7 @@ import { useIsMobile } from '../../../shared/hooks/useIsMobile';
 import { useLocale } from '../../../shared/hooks/useLocale';
 import useTranslation from '../../../shared/hooks/useTranslation';
 import {
+  STATEMENT_SETTLEMENT_ENABLED,
   SettlementPresentation,
   formatPoints,
   isReleased,
@@ -165,10 +166,12 @@ export const FutureStatementTable = ({
               <span className="pw-font-semibold pw-text-[#0f1729]">
                 {row.deliverId ? `#${row.deliverId}` : '—'}
               </span>
-              <SettlementPill
-                presentation={row.settlement}
-                withdrawHref={withdrawHref}
-              />
+              {STATEMENT_SETTLEMENT_ENABLED ? (
+                <SettlementPill
+                  presentation={row.settlement}
+                  withdrawHref={withdrawHref}
+                />
+              ) : null}
             </div>
             {row.buyerName || row.establishmentName ? (
               <span className="pw-text-[12px] pw-text-[#6b7280]">
@@ -219,9 +222,11 @@ export const FutureStatementTable = ({
             <th className={classNames(TH, '!pw-text-right')}>
               {translate('statement>future>colAmount')}
             </th>
-            <th className={TH}>
-              {translate('statement>future>colSettlement')}
-            </th>
+            {STATEMENT_SETTLEMENT_ENABLED ? (
+              <th className={TH}>
+                {translate('statement>future>colSettlement')}
+              </th>
+            ) : null}
             <th className={TH} />
           </tr>
         </thead>
@@ -255,12 +260,14 @@ export const FutureStatementTable = ({
               <td className={classNames(TD, 'pw-text-right pw-tabular-nums')}>
                 {amountCell(row)}
               </td>
-              <td className={TD}>
-                <SettlementPill
-                  presentation={row.settlement}
-                  withdrawHref={withdrawHref}
-                />
-              </td>
+              {STATEMENT_SETTLEMENT_ENABLED ? (
+                <td className={TD}>
+                  <SettlementPill
+                    presentation={row.settlement}
+                    withdrawHref={withdrawHref}
+                  />
+                </td>
+              ) : null}
               <td className={classNames(TD, 'pw-text-right')}>
                 {receiptButton(row)}
               </td>

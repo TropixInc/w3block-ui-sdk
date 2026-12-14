@@ -5,6 +5,8 @@ import {
   isWithdrawAwaitingAction,
   isWithdrawInProgress,
   sumAmounts,
+  toWithdrawStatusFilter,
+  WITHDRAW_IN_PROGRESS_STATUSES,
   withdrawStatusLabelKey,
   withdrawStatusTone,
 } from './withdrawStatus';
@@ -35,6 +37,16 @@ describe('withdrawStatus', () => {
       withdrawStatusLabelKey('refused'),
       'auth>withdrawStatus>refused'
     );
+  });
+
+  it('leaves the statuses the API does not know out of a filter', () => {
+    assert.deepEqual(toWithdrawStatusFilter(WITHDRAW_IN_PROGRESS_STATUSES), [
+      'pending',
+      'escrowing_resources',
+      'ready_to_transfer_funds',
+    ]);
+    assert.deepEqual(toWithdrawStatusFilter(['transferring_funds']), []);
+    assert.deepEqual(toWithdrawStatusFilter(['concluded']), ['concluded']);
   });
 
   it('tells the admin which steps wait for them', () => {

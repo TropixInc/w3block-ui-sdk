@@ -17,6 +17,22 @@ export const WITHDRAW_IN_PROGRESS_STATUSES: readonly WithdrawStatus[] = [
   'transferring_funds',
 ];
 
+/**
+ * Statuses the Key API does not have yet. `transferring_funds` comes with the
+ * automatic transfer; until then the `status[]` filter answers 400 to it.
+ */
+export const WITHDRAW_STATUSES_UNKNOWN_TO_API: readonly WithdrawStatus[] = [
+  'transferring_funds',
+];
+
+/** The statuses of a filter that can be sent to the API. */
+export const toWithdrawStatusFilter = (
+  statuses: ReadonlyArray<WithdrawStatus>
+): WithdrawStatus[] =>
+  statuses.filter(
+    (status) => !WITHDRAW_STATUSES_UNKNOWN_TO_API.includes(status)
+  );
+
 export const isWithdrawInProgress = (status?: string) =>
   WITHDRAW_IN_PROGRESS_STATUSES.includes(status as WithdrawStatus);
 

@@ -23,4 +23,5 @@ export * from './enums/W3blockAPI';
 export * from './components/GenericWalletFilter'
 export * from './components/CustomCalendar'
 export * from './components/CustomDatePicker'
-export * from '../withdraws';
+// '../withdraws' (automatic withdraws) is not exported yet: it needs Key API
+// endpoints that are not in production. Export it again when they ship.
