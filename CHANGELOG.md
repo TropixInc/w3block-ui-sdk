@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [2.1.0-staging.9](https://github.com/TropixInc/w3block-ui-sdk/compare/v2.1.0-staging.8...v2.1.0-staging.9) (2026-12-14)
+
+
+### Bug Fixes
+
+* **withdraws:** keep the automatic withdraw work out of the release ([#443](https://github.com/TropixInc/w3block-ui-sdk/issues/443)) ([9133591](https://github.com/TropixInc/w3block-ui-sdk/commit/91335915b3d7ef3e11cbe12e977666d817038813)), closes [TropixInc/weblock-workspace#37](https://github.com/TropixInc/weblock-workspace/issues/37) [TropixInc/weblock-workspace#37](https://github.com/TropixInc/weblock-workspace/issues/37) [TropixInc/weblock-workspace#37](https://github.com/TropixInc/weblock-workspace/issues/37)
+
 ## [2.1.0-staging.8](https://github.com/TropixInc/w3block-ui-sdk/compare/v2.1.0-staging.7...v2.1.0-staging.8) (2026-11-27)
 
 
