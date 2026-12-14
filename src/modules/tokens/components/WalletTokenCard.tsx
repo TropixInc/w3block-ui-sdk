@@ -2,7 +2,6 @@ import { MouseEventHandler, lazy, useRef } from 'react';
 
 import classNames from 'classnames';
 
-
 import { FallbackImage } from '../../shared/components/FallbackImage';
 import { ImageSDK } from '../../shared/components/ImageSDK';
 import Skeleton from '../../shared/components/Skeleton';
@@ -32,7 +31,7 @@ interface Props {
 }
 
 const cardClassName =
-  'pw-bg-white pw-p-[18px] pw-rounded-[20px] pw-border pw-border-[#E6E8EC] pw-shadow-[2px_2px_10px_rgba(0,0,0,0.08)] hover:pw-border-[#295BA6] hover:pw-cursor-pointer';
+  'pw-bg-white pw-p-3 sm:pw-p-[18px] pw-rounded-[16px] sm:pw-rounded-[20px] pw-border pw-border-[#E6E8EC] pw-shadow-[2px_2px_10px_rgba(0,0,0,0.08)] hover:pw-border-[#295BA6] hover:pw-cursor-pointer';
 
 const descriptionContainerClassName =
   'pw-w-full pw-flex pw-flex-col pw-gap-y-2.5 pw-mt-2.5';
@@ -80,7 +79,7 @@ export const WalletTokenCard = ({
       <div
         className={classNames(
           cardClassName,
-          'pw-flex pw-flex-col pw-gap-[24px] pw-relative pw-overflow-hidden',
+          'pw-flex pw-flex-col pw-gap-[24px] pw-relative pw-overflow-hidden pw-h-full',
           !isInternalToken &&
             'hover:!pw-border-[#E6E8EC] hover:!pw-cursor-default'
         )}
@@ -106,12 +105,12 @@ export const WalletTokenCard = ({
               {image ? (
                 <ImageSDK
                   src={image}
-                  className="pw-w-full pw-h-[300px] pw-object-cover pw-rounded-[20px]"
+                  className="pw-w-full pw-aspect-square sm:pw-aspect-auto sm:pw-h-[300px] pw-object-cover pw-rounded-[12px] sm:pw-rounded-[20px]"
                   width={500}
                   quality="eco"
                 />
               ) : (
-                <FallbackImage className="pw-h-full pw-max-h-[300px] pw-w-full pw-min-h-[300px] pw-rounded-[20px]" />
+                <FallbackImage className="pw-w-full pw-aspect-square sm:pw-aspect-auto sm:pw-h-[300px] pw-rounded-[12px] sm:pw-rounded-[20px]" />
               )}
             </div>
 
@@ -119,20 +118,19 @@ export const WalletTokenCard = ({
               <p
                 className={`${
                   name !== '' ? 'pw-text-black' : 'pw-text-gray-500'
-                } pw-font-semibold pw-text-[15px] pw-leading-[22px] pw-truncate`}
+                } pw-font-semibold pw-text-[13px] sm:pw-text-[15px] pw-leading-[20px] sm:pw-leading-[22px] pw-truncate`}
               >
                 {name !== '' ? name : 'Token sem nome'}
               </p>
-              {category ? (
-                <p className="pw-text-[#C63535] pw-text-sm pw-leading-[21px] pw-font-semibold pw-lowercase">
-                  {category}
-                </p>
-              ) : null}
+              {/* Always rendered so every card reserves the same height. */}
+              <p className="pw-text-[#C63535] pw-text-sm pw-leading-[21px] pw-min-h-[21px] pw-font-semibold pw-lowercase pw-truncate">
+                {category || ' '}
+              </p>
             </div>
           </div>
         </Link>
         {isInternalToken ? (
-          <div className="pw-relative pw-flex pw-justify-between pw-items-center">
+          <div className="pw-relative pw-mt-auto pw-min-h-[36px] pw-flex pw-justify-between pw-items-center">
             <WalletTokenCardActionsPanel
               isOpen={isOpen}
               onClose={closeModal}
@@ -171,7 +169,7 @@ export const WalletTokenCard = ({
             )}
           </div>
         ) : (
-          <div className="pw-h-[24px]"></div>
+          <div className="pw-mt-auto pw-min-h-[36px]"></div>
         )}
       </div>
     </TokenActionsProvider>

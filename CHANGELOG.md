@@ -2,6 +2,123 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [2.1.0](https://github.com/TropixInc/w3block-ui-sdk/compare/v2.1.0-staging.9...v2.1.0) (2026-12-14)
+
+## [2.1.0-staging.9](https://github.com/TropixInc/w3block-ui-sdk/compare/v2.1.0-staging.8...v2.1.0-staging.9) (2026-12-14)
+
+
+### Bug Fixes
+
+* **withdraws:** keep the automatic withdraw work out of the release ([#443](https://github.com/TropixInc/w3block-ui-sdk/issues/443)) ([9133591](https://github.com/TropixInc/w3block-ui-sdk/commit/91335915b3d7ef3e11cbe12e977666d817038813)), closes [TropixInc/weblock-workspace#37](https://github.com/TropixInc/weblock-workspace/issues/37) [TropixInc/weblock-workspace#37](https://github.com/TropixInc/weblock-workspace/issues/37) [TropixInc/weblock-workspace#37](https://github.com/TropixInc/weblock-workspace/issues/37)
+
+## [2.1.0-staging.8](https://github.com/TropixInc/w3block-ui-sdk/compare/v2.1.0-staging.7...v2.1.0-staging.8) (2026-11-27)
+
+
+### Bug Fixes
+
+* **shared:** encode the static search filter value before building the query string ([#440](https://github.com/TropixInc/w3block-ui-sdk/issues/440)) ([cf0b5a4](https://github.com/TropixInc/w3block-ui-sdk/commit/cf0b5a4f28a2bbd286651a91b276ecc149a30dc0))
+
+## [2.1.0-staging.7](https://github.com/TropixInc/w3block-ui-sdk/compare/v2.1.0-staging.6...v2.1.0-staging.7) (2026-11-25)
+
+
+### Bug Fixes
+
+* **resale:** mount the sales tabs on the client so hydration matches the server ([#439](https://github.com/TropixInc/w3block-ui-sdk/issues/439)) ([445309a](https://github.com/TropixInc/w3block-ui-sdk/commit/445309afe70446fbd25080cdf2eed65ef7e054b7))
+* **ssr:** stop referencing window during render in sign-up and receipt modal ([#437](https://github.com/TropixInc/w3block-ui-sdk/issues/437)) ([7e06217](https://github.com/TropixInc/w3block-ui-sdk/commit/7e06217c410b784aded4fd30acb89af7e8529651))
+* **table:** keep the status area inside the table structure, no <p> in <p> ([#438](https://github.com/TropixInc/w3block-ui-sdk/issues/438)) ([8d9ecff](https://github.com/TropixInc/w3block-ui-sdk/commit/8d9ecffd5598de0ab9d5d70f684d2a1748e98000))
+
+## [2.1.0-staging.6](https://github.com/TropixInc/w3block-ui-sdk/compare/v2.1.0-staging.5...v2.1.0-staging.6) (2026-11-25)
+
+
+### Bug Fixes
+
+* **menu:** render the member-since footer as a div, not a <p> ([#435](https://github.com/TropixInc/w3block-ui-sdk/issues/435)) ([02a3f06](https://github.com/TropixInc/w3block-ui-sdk/commit/02a3f06bbf9c0afab5733d578c9e1ac541722829))
+* **storefront:** stop nesting the banner CTA anchors inside the slide anchor ([#436](https://github.com/TropixInc/w3block-ui-sdk/issues/436)) ([328101b](https://github.com/TropixInc/w3block-ui-sdk/commit/328101b0316ab40027e9dbb7380af51abe2d09db))
+
+## [2.1.0-staging.5](https://github.com/TropixInc/w3block-ui-sdk/compare/v2.1.0-staging.4...v2.1.0-staging.5) (2026-11-24)
+
+
+### Bug Fixes
+
+* **tokens:** keep the processing-tokens list fresh despite the query defaults ([#434](https://github.com/TropixInc/w3block-ui-sdk/issues/434)) ([7efb662](https://github.com/TropixInc/w3block-ui-sdk/commit/7efb66201de59d237db56f6a0f34b6229aab81eb))
+
+## [2.1.0-staging.4](https://github.com/TropixInc/w3block-ui-sdk/compare/v2.1.0-staging.3...v2.1.0-staging.4) (2026-11-24)
+
+## [2.1.0-staging.3](https://github.com/TropixInc/w3block-ui-sdk/compare/v2.1.0-staging.2...v2.1.0-staging.3) (2026-11-24)
+
+
+### Bug Fixes
+
+* **auth:** sign out once on an expired token, with a same-origin callback ([#430](https://github.com/TropixInc/w3block-ui-sdk/issues/430)) ([0738528](https://github.com/TropixInc/w3block-ui-sdk/commit/07385287fc9c2c33e60ccf424049781c5d4014db))
+* **auth:** treat a session that cannot be renewed as signed out ([#432](https://github.com/TropixInc/w3block-ui-sdk/issues/432)) ([3e02295](https://github.com/TropixInc/w3block-ui-sdk/commit/3e02295777d64fdbd5b8fe3720a71304798f57d8))
+* **auth:** work without a refresh token in the client session ([#431](https://github.com/TropixInc/w3block-ui-sdk/issues/431)) ([346bda6](https://github.com/TropixInc/w3block-ui-sdk/commit/346bda60d9b952eec3bdc64647f5cccc36162923))
+* **storefront:** only redirect to http(s) or same-origin targets ([#429](https://github.com/TropixInc/w3block-ui-sdk/issues/429)) ([7458073](https://github.com/TropixInc/w3block-ui-sdk/commit/7458073698993d9fb191b1cd744040ef63fa7db4))
+
+## [2.1.0-staging.2](https://github.com/TropixInc/w3block-ui-sdk/compare/v2.1.0-staging.1...v2.1.0-staging.2) (2026-11-23)
+
+## [2.1.0-staging.1](https://github.com/TropixInc/w3block-ui-sdk/compare/v2.1.0-staging.0...v2.1.0-staging.1) (2026-11-23)
+
+
+### Bug Fixes
+
+* **pass:** guard the Clients page with usePrivateRoute ([#425](https://github.com/TropixInc/w3block-ui-sdk/issues/425)) ([3ac9245](https://github.com/TropixInc/w3block-ui-sdk/commit/3ac924564b42f0127e00b83a4cb5a66e38af8940))
+
+## [2.1.0-staging.0](https://github.com/TropixInc/w3block-ui-sdk/compare/v2.0.54-staging.1...v2.1.0-staging.0) (2026-11-23)
+
+
+### Features
+
+* **facelift:** clients page on real data and card mode for GenericTable ([19e1178](https://github.com/TropixInc/w3block-ui-sdk/commit/19e1178c8bcb7b8e5c5570e9b7f52065cdd4d908))
+* **facelift:** loading states, mobile token grid and small copy fixes ([9d0af9d](https://github.com/TropixInc/w3block-ui-sdk/commit/9d0af9dfdd6c9dd5c801427246a3f335d1cee2f4))
+* **notifications:** switches and compact save button ([17703b1](https://github.com/TropixInc/w3block-ui-sdk/commit/17703b1e3f9e47ae8063d2c78b8de6a374330cec))
+* **pass,addFunds:** facelift of the operator benefit detail and the manual add-funds page ([de20ab2](https://github.com/TropixInc/w3block-ui-sdk/commit/de20ab2cfd9c29ac1bf680b537006907f5843cf1))
+* **pass:** balance as a KPI card and no repeated description ([f718905](https://github.com/TropixInc/w3block-ui-sdk/commit/f7189057f944472540bb8cb834682b8bd88c45e2))
+* **profile:** read view for approved contexts and loading skeleton ([5830686](https://github.com/TropixInc/w3block-ui-sdk/commit/583068636f709275449af32115fa2c57e91e9e45))
+* **requests:** status pills, name-first user cell and unified filters ([6c96563](https://github.com/TropixInc/w3block-ui-sdk/commit/6c9656363aaf4bdd31c809d7c742511942f7135c))
+* **tokens:** facelift of the holder token detail and use-benefit pages ([1dd3159](https://github.com/TropixInc/w3block-ui-sdk/commit/1dd3159bc8ccac5455179aeff8e465d9f062f011))
+* **withdraws:** redesign the admin withdraw report ([6190792](https://github.com/TropixInc/w3block-ui-sdk/commit/6190792ffbb807437099f490047181c62b856c9c))
+
+
+### Bug Fixes
+
+* **lint:** allow the intentional control-char regex in sanitizeHtml ([3b5f33d](https://github.com/TropixInc/w3block-ui-sdk/commit/3b5f33da3a56bcb3c36213a6c30206fa1930d84d)), closes [#421](https://github.com/TropixInc/w3block-ui-sdk/issues/421) [#423](https://github.com/TropixInc/w3block-ui-sdk/issues/423)
+* **orders:** expanded order shows only known totals ([5aee384](https://github.com/TropixInc/w3block-ui-sdk/commit/5aee3841cbfd8f93231dc30e162f61b1dc5bb879))
+* **pass:** stop retrying an unknown or expired share code and translate the error ([4378f75](https://github.com/TropixInc/w3block-ui-sdk/commit/4378f75aff59e2cd6caacfe176c163b24a6d4546))
+* **pass:** wait for the tenant before fetching a pass and its benefits ([605f0b4](https://github.com/TropixInc/w3block-ui-sdk/commit/605f0b4e6f7a71081653debd3306291b0b71a5c3))
+* **security:** sanitize rich-text HTML before rendering ([60fb601](https://github.com/TropixInc/w3block-ui-sdk/commit/60fb60167ae30589dd7161b311b09ef9263fd837))
+* **wallet:** equalize token card heights ([3674743](https://github.com/TropixInc/w3block-ui-sdk/commit/3674743c15e3c1bf3e205a242b94ece24d5d1c59))
+* **withdraws:** tolerate APIs that reject status[] and cap samples at 50 ([b2e58cf](https://github.com/TropixInc/w3block-ui-sdk/commit/b2e58cf011cdce1ea07ca81f35e43ad3568898c4))
+
+### [2.0.54-staging.1](https://github.com/TropixInc/w3block-ui-sdk/compare/v2.0.54-staging.0...v2.0.54-staging.1) (2026-11-19)
+
+### [2.0.54-staging.0](https://github.com/TropixInc/w3block-ui-sdk/compare/v2.0.53...v2.0.54-staging.0) (2026-11-18)
+
+
+### Features
+
+* **account:** profile, orders, cards, affiliates and notifications on the facelift primitives ([17aa09b](https://github.com/TropixInc/w3block-ui-sdk/commit/17aa09b139c6ccd3eea07589bb5aa9775fc661e6))
+* **kyc:** per-field moderation status chip on admin review ([614c79f](https://github.com/TropixInc/w3block-ui-sdk/commit/614c79f395608290eaf1d87d9062e7b7918de155)), closes [TropixInc/weblock-workspace#19](https://github.com/TropixInc/weblock-workspace/issues/19)
+* **operation:** requests, usage report, operator payment and pass tool on the facelift primitives ([3df8491](https://github.com/TropixInc/w3block-ui-sdk/commit/3df8491c7acfc6e33bbd2a81d8592a9d5feb860b))
+* **secondary:** rewards, add funds, connections, link account, resale and pass-use screens on the facelift tokens ([11c0ae9](https://github.com/TropixInc/w3block-ui-sdk/commit/11c0ae9642e34ff17a016744642253ebec1cf17b))
+* **shell:** single ordered internal menu, user card and mobile drawer ([c4d112e](https://github.com/TropixInc/w3block-ui-sdk/commit/c4d112e6cf6af3faa1be65279751cf0a1840124e))
+* **statement:** facelift de Lançamentos futuros e Extrato com marcação de repasse ([0c86341](https://github.com/TropixInc/w3block-ui-sdk/commit/0c8634193b874abf467a98bc692561a3bce297b6))
+* **ui:** shared facelift primitives ([18baef0](https://github.com/TropixInc/w3block-ui-sdk/commit/18baef09d36d2de5912008790df56a4aa6b87e63))
+* **wallet:** wallet overview and withdraws on the facelift primitives ([58ef40c](https://github.com/TropixInc/w3block-ui-sdk/commit/58ef40c26d5e41c3dfaecb92fceef391b417d0ea))
+* **withdraws:** módulo de saques automáticos para a Zuca ([0c0deb1](https://github.com/TropixInc/w3block-ui-sdk/commit/0c0deb1505cc13257aa01fcc23ccbe20ed0ff6f2)), closes [#697](https://github.com/TropixInc/w3block-ui-sdk/issues/697)
+
+
+### Bug Fixes
+
+* **account:** single status on profile contexts, loyalty payment label ([953d56b](https://github.com/TropixInc/w3block-ui-sdk/commit/953d56b837bbda97a0c796590e88005421a7bdd5))
+* **calendar:** evitar sobreposição da seta no select de ano ([999c5bd](https://github.com/TropixInc/w3block-ui-sdk/commit/999c5bdad2be83100842a1ca478e3a95177f647f))
+* **link-account:** escape values interpolated into the tenant message ([0bcad20](https://github.com/TropixInc/w3block-ui-sdk/commit/0bcad20ef4b3bd566355fa397fb08862fde9a9e1))
+* **statement:** cards de resumo sem summary na visão admin e rótulo do menu ([c420937](https://github.com/TropixInc/w3block-ui-sdk/commit/c4209378957b682d9e8086967b67f4570bf159d7))
+* **statement:** fonte mono via valor arbitrário (font-mono não existe no tema) ([19e0cc9](https://github.com/TropixInc/w3block-ui-sdk/commit/19e0cc9b1bee60e2156b42db29bad5f07af624bd))
+* **statement:** mobile polish for future statement and extract ([75bc8cc](https://github.com/TropixInc/w3block-ui-sdk/commit/75bc8cc4beca1364c7d3be16f961e81e7d0109eb))
+* **statement:** review follow-ups and settlement unit tests ([20f8067](https://github.com/TropixInc/w3block-ui-sdk/commit/20f80678ada9af5272dbaf80d9959035f35a0bba))
+* **wallet:** date fallback, client-side in-progress filter, plain empty text ([5bf57fa](https://github.com/TropixInc/w3block-ui-sdk/commit/5bf57faa3841f4075151e47dc12141f78089b0e3))
+* **withdraws:** review follow-ups on mock fallback, cache and exports ([863fbcb](https://github.com/TropixInc/w3block-ui-sdk/commit/863fbcb300fe3278e3d4cb6f8162e2f1b40332c3))
+
 ### [2.0.53](https://github.com/TropixInc/w3block-ui-sdk/compare/v2.0.52...v2.0.53) (2026-08-28)
 
 
