@@ -44,9 +44,9 @@ jobs:
         with:
           node-version: 18
           registry-url: 'https://npm.pkg.github.com'
-      # Install the versions recorded in yarn.lock, the same ones the `ci`
-      # workflow tests. `npm install` does not read yarn.lock, so it resolved
-      # every dependency again at release time.
+      # Same install command as the `ci` workflow. `--frozen-lockfile` makes the
+      # release fail when package.json and yarn.lock are out of sync;
+      # `npm install --force` resolved the difference silently and published.
       - name: Install modules
         run: yarn install --frozen-lockfile --ignore-engines
         env:
