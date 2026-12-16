@@ -143,7 +143,7 @@
     "eslint-plugin-react-hooks": "^4.6.2",
     "file-loader": "^6.2.0",
     "mini-css-extract-plugin": "^2.9.2",
-    "next": "15.4.10",
+    "next": "15.5.31",
     "next-auth": "^4.24.11",
     "patch-package": "^8.0.1",
     "postcss": "^8.4.14",
@@ -160,7 +160,7 @@
     "typescript": "^5.8.3",
     "url-loader": "^4.1.1",
     "vite-plugin-svgr": "^4.3.0",
-    "webpack": "^5.99.9",
+    "webpack": "~5.104.1",
     "webpack-cli": "^6.0.1"
   },
   "dependencies": {
@@ -185,7 +185,7 @@
     "cpf-cnpj-validator": "^1.0.3",
     "date-fns": "2.30.0",
     "dayjs": "^1.11.19",
-    "dompurify": "3.4.18",
+    "dompurify": "3.5.1",
     "elliptic": "^6.6.1",
     "ethers": "^5.4.6",
     "html5-qrcode": "^2.3.8",
@@ -219,12 +219,15 @@
   },
   "peerDependencies": {
     "@tanstack/react-query": "^4.36.1",
-    "next": "15.4.10",
+    "next": "^15.4.10",
     "next-auth": "^4.24.11",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
   "resolutions": {
-    "date-fns": "2.30.0"
+    "date-fns": "2.30.0",
+    "**/@ethersproject/providers/ws": "^8.23.0",
+    "**/engine.io-client/ws": "^8.23.0",
+    "sharp": "0.34.5"
   }
 }
