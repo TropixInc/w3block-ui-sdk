@@ -228,6 +228,7 @@
     "date-fns": "2.30.0",
     "**/@ethersproject/providers/ws": "^8.23.0",
     "**/engine.io-client/ws": "^8.23.0",
+    "**/@w3block/sdk-id/axios": "^1.22.0",
     "sharp": "0.34.5"
   }
 }
