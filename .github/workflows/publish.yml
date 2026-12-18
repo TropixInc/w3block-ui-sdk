@@ -44,8 +44,11 @@ jobs:
         with:
           node-version: 18
           registry-url: 'https://npm.pkg.github.com'
+      # Same install command as the `ci` workflow. `--frozen-lockfile` makes the
+      # release fail when package.json and yarn.lock are out of sync;
+      # `npm install --force` resolved the difference silently and published.
       - name: Install modules
-        run: npm install --force
+        run: yarn install --frozen-lockfile --ignore-engines
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NODE_GITHUB_TOKEN }}
       - name: Build
