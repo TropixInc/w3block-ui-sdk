@@ -4,7 +4,6 @@ import { FormProvider, useForm } from 'react-hook-form';
 import classNames from 'classnames';
 import _ from 'lodash';
 
-
 import ArrowDown from '../assets/icons/arrowDown.svg';
 import ClearFilter from '../assets/icons/clearFilterOutlined.svg';
 import CopyIcon from '../assets/icons/copyIconOutlined.svg';
@@ -12,7 +11,12 @@ import CopyIcon from '../assets/icons/copyIconOutlined.svg';
 import MetamaskIcon from '../assets/icons/metamask.svg';
 import NoWallet from '../assets/icons/notConfirmedWalletFilled.svg';
 import W3blockIcon from '../assets/icons/pixwayIconFilled.svg';
-import { ConfigGenericTable, FormatApiData, FormatTypeColumn } from '../interfaces/ConfigGenericTable';
+import {
+  ColumnsTable,
+  ConfigGenericTable,
+  FormatApiData,
+  FormatTypeColumn,
+} from '../interfaces/ConfigGenericTable';
 
 import { useDynamicApi } from '../../storefront/provider/DynamicApiProvider';
 import { useCompanyConfig } from '../hooks/useCompanyConfig';
@@ -22,20 +26,27 @@ import { useRouterConnect } from '../hooks/useRouterConnect';
 import { Alert } from './Alert';
 import { ErrorBox } from './ErrorBox';
 import { Spinner } from './Spinner';
+import { TableStatusRow } from './TableStatusRow';
 import { useCompanyById } from '../hooks/useCompanyById';
 import { useDynamicValueByTable } from '../hooks/useDynamicValueByTable';
 import { useGetUserByWallet } from '../hooks/useGetUserByWallet';
 
 import SmartGenericFilter from './SmartGenericFilter';
 import { GenerateGenericXlsReports } from './GenerateGenericXlsReports';
+import { GenericTableCards } from './GenericTableCards';
 import Line from './Line';
 import { Pagination } from './Pagination';
+import { StatusPill } from './ui/StatusPill';
 import useTruncate from '../../tokens/hooks/useTruncate';
 import useTranslation from '../hooks/useTranslation';
 
-
 interface GenericTableProps {
   config: ConfigGenericTable;
+  /**
+   * Variante visual; tem precedência sobre `config.variant`. Permite ligar o
+   * layout v2 direto no JSX: `<GenericTable variant="redesign" />`.
+   */
+  variant?: 'default' | 'redesign';
   classes?: {
     root?: string;
     grid?: string;
@@ -64,7 +75,11 @@ const paginationMapping = {
   },
 };
 
-export const GenericTable = ({ classes, config }: GenericTableProps) => {
+export const GenericTable = ({
+  classes,
+  config,
+  variant: variantProp,
+}: GenericTableProps) => {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const {
     columns,
@@ -81,7 +96,10 @@ export const GenericTable = ({ classes, config }: GenericTableProps) => {
     filtersSubtitle,
     tableTitle,
     expansibleComponent,
+    variant: configVariant = 'default',
   } = config;
+  const variant = variantProp ?? configVariant;
+  const isV2 = variant === 'redesign';
   const { config: configDynamic } = useDynamicApi();
   const router = useRouterConnect();
   const isMobile = useIsMobile();
@@ -131,8 +149,6 @@ export const GenericTable = ({ classes, config }: GenericTableProps) => {
     isPublicApi: dataSource?.isPublicApi,
     ...paginationMapping[paginationType],
   });
-
-
 
   useEffect(() => {
     if (isUpdateList) {
@@ -242,8 +258,24 @@ export const GenericTable = ({ classes, config }: GenericTableProps) => {
         });
       }
       case FormatTypeColumn.LOCALDATEHOURTIME: {
-        const date = _.get(item, itemKey, '--');
-        return new Date(date).toLocaleString(locale.language);
+        const rawDate = _.get(item, itemKey, '--');
+        const parsedDate = new Date(rawDate);
+        if (isV2) {
+          return (
+            <div className="pw-leading-tight">
+              <span className="pw-block pw-text-[#0f1729]">
+                {parsedDate.toLocaleDateString(locale.language)}
+              </span>
+              <span className="pw-text-[12px] pw-text-[#8b93a3]">
+                {parsedDate.toLocaleTimeString(locale.language, {
+                  hour: '2-digit',
+                  minute: '2-digit',
+                })}
+              </span>
+            </div>
+          );
+        }
+        return parsedDate.toLocaleString(locale.language);
       }
       case FormatTypeColumn.MONEY: {
         const symbol = _.get(item, format.currencySymbolKey ?? '', '-');
@@ -261,8 +293,16 @@ export const GenericTable = ({ classes, config }: GenericTableProps) => {
             format.mapping.default
           );
           const dynamicValue = getValue(formatedValue, item);
+          const label = dynamicValue ? dynamicValue : formatedValue || value;
 
-          return dynamicValue ? dynamicValue : formatedValue || value;
+          if (isV2 && format.tones) {
+            return (
+              <StatusPill tone={format.tones[value] ?? 'grey'}>
+                {label}
+              </StatusPill>
+            );
+          }
+          return label;
         }
       }
       case FormatTypeColumn.HASH: {
@@ -327,6 +367,34 @@ export const GenericTable = ({ classes, config }: GenericTableProps) => {
       }
 
       case FormatTypeColumn.USER: {
+        if (isV2) {
+          const email = _.get(item, itemKey, '');
+          const name = moreInfos?.name ? _.get(item, moreInfos.name, '') : '';
+          const extra = [
+            moreInfos?.cpf ? _.get(item, moreInfos.cpf, '') : '',
+            moreInfos?.phone ? _.get(item, moreInfos.phone, '') : '',
+          ].filter(Boolean);
+          return (
+            <div className="pw-grid pw-min-w-0 pw-leading-tight">
+              <span className="pw-font-semibold pw-text-[#0f1729] pw-truncate">
+                {name || email || '--'}
+              </span>
+              {name && email ? (
+                <span className="pw-text-[12px] pw-text-[#8b93a3] pw-truncate">
+                  {email}
+                </span>
+              ) : null}
+              {extra.map((line) => (
+                <span
+                  key={line}
+                  className="pw-text-[12px] pw-text-[#8b93a3] pw-truncate"
+                >
+                  {line}
+                </span>
+              ))}
+            </div>
+          );
+        }
         return (
           <div className="pw-w-full">
             <div className="pw-w-full pw-flex pw-gap-x-1 pw-flex-col">
@@ -428,7 +496,9 @@ export const GenericTable = ({ classes, config }: GenericTableProps) => {
         const dynamicValue = getValue(itemKey, item);
         return (
           <div className="pw-w-full">
-            <p className="pw-text-ellipsis pw-overflow-hidden">
+            {/* A div, not a <p>: the dynamic branch renders its own <p> and a
+                <p> inside a <p> is invalid HTML (hydration failure). */}
+            <div className="pw-text-ellipsis pw-overflow-hidden">
               {isTranslatable && value ? (
                 translate(`${translatePrefix || ''}${value ?? '---'}`)
               ) : (
@@ -436,7 +506,7 @@ export const GenericTable = ({ classes, config }: GenericTableProps) => {
                   {isDynamic && dynamicValue ? dynamicValue : value || '--'}
                 </p>
               )}
-            </p>
+            </div>
           </div>
         );
       }
@@ -545,6 +615,23 @@ export const GenericTable = ({ classes, config }: GenericTableProps) => {
     } else return null;
   };
 
+  const items: any[] = _.get(data, localeItems ?? '', []) ?? [];
+
+  const renderCell = (item: any, column: ColumnsTable) =>
+    customizerValues(
+      item,
+      column.key,
+      column.format,
+      column.header.baseUrl,
+      column.keyInCollection,
+      column.moreInfos,
+      column.hrefLink,
+      column.linkLabel,
+      column.isTranslatable,
+      column.translatePrefix,
+      column.isDynamicValue
+    );
+
   return isError ? (
     <ErrorBox customError={error as any} />
   ) : (
@@ -618,6 +705,7 @@ export const GenericTable = ({ classes, config }: GenericTableProps) => {
                           }
                           isTranslatable={isTranslatable}
                           translatePrefix={translatePrefix}
+                          surface={isV2 ? 'filled' : 'default'}
                         />
                       </div>
                     );
@@ -655,17 +743,42 @@ export const GenericTable = ({ classes, config }: GenericTableProps) => {
               {tableTitle}
             </p>
           ) : null}
-          <div className="pw-rounded-t-2xl">
+          {isV2 ? (
+            <div className="sm:pw-hidden">
+              <GenericTableCards
+                items={items}
+                columns={columns}
+                renderCell={renderCell}
+                isFetching={isFetching}
+                actions={actions}
+                lineActions={lineActions}
+                isLineExplansible={isLineExplansible}
+                expansibleComponent={expansibleComponent}
+                handleAction={handleAction}
+                setIsUpdateList={setIsUpdateList}
+              />
+            </div>
+          ) : null}
+          <div
+            className={classNames(
+              isV2
+                ? 'pw-hidden sm:pw-block pw-rounded-[14px] pw-border pw-border-[#e6e8ec] pw-overflow-hidden pw-shadow-[0_1px_3px_rgba(15,23,41,0.07)]'
+                : 'pw-rounded-t-2xl'
+            )}
+          >
             <table
               className={classNames(
                 tableStyles?.table ?? '',
-                'pw-w-full pw-border-collapse pw-border pw-rounded-t-2xl pw-relative'
+                'pw-w-full pw-border-collapse pw-relative',
+                isV2 ? '' : 'pw-border pw-rounded-t-2xl'
               )}
             >
               <thead className="pw-rounded-2xl">
                 <tr
                   className={classNames(
-                    'pw-h-[72px] pw-bg-[#DDE6F3] pw-px-1 !pw-border-b-0 pw-rounded-2xl pw-text-sm pw-items-center pw-w-full',
+                    isV2
+                      ? 'pw-h-12 pw-bg-[#fafbfc] pw-border-b pw-border-[#e6e8ec] pw-text-sm pw-items-center pw-w-full'
+                      : 'pw-h-[72px] pw-bg-[#DDE6F3] pw-px-1 !pw-border-b-0 pw-rounded-2xl pw-text-sm pw-items-center pw-w-full',
                     tableStyles?.header ?? ''
                   )}
                 >
@@ -689,7 +802,10 @@ export const GenericTable = ({ classes, config }: GenericTableProps) => {
                           <div
                             className={classNames(
                               columnStyles,
-                              'pw-flex pw-gap-2 pw-items-center'
+                              'pw-flex pw-gap-2 pw-items-center',
+                              isV2
+                                ? 'pw-text-[11px] pw-font-bold pw-uppercase pw-tracking-[0.03em] pw-text-[#8b93a3]'
+                                : ''
                             )}
                           >
                             {header.label}
@@ -698,12 +814,17 @@ export const GenericTable = ({ classes, config }: GenericTableProps) => {
                                 <div className="pw-relative pw-z-20">
                                   <button
                                     className={classNames(
-                                      'pw-w-6 pw-h-6 pw-flex pw-items-center pw-justify-center pw-rounded-[4px] pw-stroke-2',
-                                      sort.includes(
-                                        key.replace('attributes.', '')
-                                      )
-                                        ? 'pw-bg-blue-200'
-                                        : 'pw-opacity-80'
+                                      'pw-flex pw-items-center pw-justify-center',
+                                      isV2
+                                        ? 'pw-w-4 pw-h-4 pw-stroke-1'
+                                        : classNames(
+                                            'pw-w-6 pw-h-6 pw-rounded-[4px] pw-stroke-2',
+                                            sort.includes(
+                                              key.replace('attributes.', '')
+                                            )
+                                              ? 'pw-bg-blue-200'
+                                              : 'pw-opacity-80'
+                                          )
                                     )}
                                     onClick={() =>
                                       onHandleSort(sortableTamplate ?? '')
@@ -711,9 +832,16 @@ export const GenericTable = ({ classes, config }: GenericTableProps) => {
                                   >
                                     <ArrowDown
                                       className={classNames(
-                                        sort.includes(
-                                          key.replace('attributes.', '')
-                                        )
+                                        isV2 ? 'pw-w-3.5 pw-h-3.5' : '',
+                                        isV2
+                                          ? sort.includes(
+                                              key.replace('attributes.', '')
+                                            )
+                                            ? 'pw-stroke-[#2563eb]'
+                                            : 'pw-stroke-[#8b93a3]'
+                                          : sort.includes(
+                                              key.replace('attributes.', '')
+                                            )
                                           ? 'pw-stroke-white'
                                           : 'pw-stroke-blue-700',
                                         sort.includes(
@@ -741,7 +869,8 @@ export const GenericTable = ({ classes, config }: GenericTableProps) => {
                   ) : null}
                 </tr>
               </thead>
-              <div
+              <TableStatusRow
+                colSpan={columns.length + 1}
                 className={classNames(
                   isFetching ||
                     isError ||
@@ -771,7 +900,7 @@ export const GenericTable = ({ classes, config }: GenericTableProps) => {
                     <Spinner />
                   </div>
                 )}
-              </div>
+              </TableStatusRow>
 
               <tbody className="">
                 {!isFetching && _.get(data, localeItems ?? '', [])?.length
@@ -789,6 +918,7 @@ export const GenericTable = ({ classes, config }: GenericTableProps) => {
                         lineActions={lineActions}
                         expansibleComponent={expansibleComponent}
                         setIsUpdateList={setIsUpdateList}
+                        variant={variant}
                       />
                     ))
                   : null}
@@ -798,11 +928,24 @@ export const GenericTable = ({ classes, config }: GenericTableProps) => {
         </div>
 
         {totalItems && totalPages && totalPages > 1 ? (
-          <div className="pw-flex pw-justify-end pw-gap-x-4 pw-items-center pw-mt-5">
-            <p className="pw-text-sm pw-font-semibold">
-              {translate('keytokenEditionsList>totalItems', {
-                total: totalItems,
-              })}
+          <div
+            className={classNames(
+              'pw-flex pw-items-center pw-mt-5',
+              isV2
+                ? 'pw-flex-wrap pw-justify-between pw-gap-3 pw-text-[13px] pw-text-[#4a5567]'
+                : 'pw-justify-end pw-gap-x-4'
+            )}
+          >
+            <p className={isV2 ? 'pw-m-0' : 'pw-text-sm pw-font-semibold'}>
+              {isV2
+                ? translate('shared>table>pageOf', {
+                    page: page ?? 1,
+                    pages: totalPages,
+                    total: totalItems,
+                  })
+                : translate('keytokenEditionsList>totalItems', {
+                    total: totalItems,
+                  })}
             </p>
 
             <Pagination

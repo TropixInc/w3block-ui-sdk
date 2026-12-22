@@ -1,4 +1,4 @@
-import { W3blockAPI } from "../enums/W3blockAPI";
+import { W3blockAPI } from '../enums/W3blockAPI';
 
 export enum FilterTableType {
   STATIC = 'static',
@@ -53,6 +53,11 @@ export interface FormatApiData {
   type: FormatTypeColumn;
   currencySymbolKey?: string;
   mapping?: any;
+  /**
+   * MAPPING only, redesign variant: renders the mapped label as a status
+   * pill with this tone per raw value (`ok`, `warn`, `bad`, `info`, `grey`).
+   */
+  tones?: Record<string, 'ok' | 'warn' | 'bad' | 'info' | 'grey'>;
 }
 
 export interface FilterParameters {
@@ -95,6 +100,13 @@ export interface ColumnsTable {
   isTranslatable?: boolean;
   translatePrefix?: string;
   columnStyles?: string;
+  /**
+   * Redesign variant only: role of this column when the table collapses into
+   * cards on mobile. Defaults: a USER column (or the first column) is the
+   * `title`, a MAPPING column with `tones` is the `badge`, MONEY is the
+   * `value`, everything else is a `meta` line. `hidden` drops it from cards.
+   */
+  card?: 'title' | 'badge' | 'value' | 'meta' | 'hidden';
   isDynamicValue?: boolean;
 
   moreInfos?: {
@@ -129,6 +141,13 @@ export interface ColumnsTable {
 }
 
 export interface ConfigGenericTable {
+  /**
+   * Variante visual da tabela. `'default'` mantém o layout histórico
+   * (cabeçalho azul #DDE6F3) — compatibilidade total. `'redesign'` aplica o
+   * layout v2 (card, cabeçalho neutro, bordas #e6e8ec, linhas com hover).
+   * Basta trocar a flag para obter o layout novo.
+   */
+  variant?: 'default' | 'redesign';
   filtersTitle?: string;
   tableTitle?: string;
   filtersSubtitle?: string;

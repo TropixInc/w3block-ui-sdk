@@ -6,7 +6,11 @@ import { useClickAway, useDebounce } from 'react-use';
 import _, { isArray } from 'lodash';
 
 import { W3blockAPI } from '../enums/W3blockAPI';
-import { FilterTableType, FormatFilterType, FilterParameters } from '../interfaces/ConfigGenericTable';
+import {
+  FilterTableType,
+  FormatFilterType,
+  FilterParameters,
+} from '../interfaces/ConfigGenericTable';
 import { BaseInput } from './BaseInput';
 import { DateFilter } from './DateFilter';
 import { SelectInput } from './SelectInput';
@@ -14,9 +18,8 @@ import { MultipleSelect } from './MultipleSelect';
 import { GenericWalletFilter } from './GenericWalletFilter';
 import NumberRange from './NumberRange';
 import { DynamicGenericFilter } from './DynamicGenericFilter';
-import { Option } from "./GenericSearchFilter"
+import { Option } from './GenericSearchFilter';
 import useTranslation from '../hooks/useTranslation';
-
 
 interface GenericFilterDto {
   filterType: FilterTableType | undefined;
@@ -48,6 +51,7 @@ interface GenericFilterDto {
   };
   isTranslatable?: boolean;
   translatePrefix?: string;
+  surface?: 'default' | 'filled';
 }
 
 const SmartGenericFilter = ({
@@ -71,6 +75,7 @@ const SmartGenericFilter = ({
   filterDependencies,
   isTranslatable,
   translatePrefix,
+  surface = 'default',
 }: GenericFilterDto) => {
   const [defaultDate, setDefaultDate] = useState(new Date());
   const [startDate, setStartDate] = useState<Date>();
@@ -127,9 +132,11 @@ const SmartGenericFilter = ({
         if (searchStaticValue) {
           onChangeFilter({
             ...filters,
+            // The value is typed by the user and lands in a query string: a raw "+"
+            // would reach the API as a space.
             [itemKey ?? '']: filterTemplate?.replace(
               `{${itemKey}}`,
-              searchStaticValue ?? ''
+              encodeURIComponent(searchStaticValue ?? '')
             ),
           });
 
@@ -196,6 +203,28 @@ const SmartGenericFilter = ({
             endDate.toLocaleDateString(),
           ],
         });
+
+      onCloseFilters(undefined);
+    } else if (!startDate && !endDate) {
+      // Limpa o filtro quando ambas as datas são null/undefined
+      // Só remove se o filtro realmente existir
+      if (
+        filters &&
+        Object.prototype.hasOwnProperty.call(filters, itemKey || '')
+      ) {
+        const newFilters = { ...filters };
+        const removedItemFilters = _.omit(newFilters, itemKey || '');
+        onChangeFilter && onChangeFilter(removedItemFilters);
+
+        if (onChangeFilterLabels) {
+          const newFilterLabels = { ...filterLabels };
+          const removedItemFilterLabels = _.omit(
+            newFilterLabels,
+            itemKey || ''
+          );
+          onChangeFilterLabels(removedItemFilterLabels);
+        }
+      }
 
       onCloseFilters(undefined);
     }
@@ -365,6 +394,7 @@ const SmartGenericFilter = ({
             startDate={startDate}
             endDate={endDate}
             placeholder={filterPlaceholder}
+            surface={surface}
           />
         );
       }
@@ -384,10 +414,18 @@ const SmartGenericFilter = ({
       case FormatFilterType.MULTISELECT: {
         return (
           <MultipleSelect
-            classes={{
-              root: 'pw-w-full !pw-h-11 pw-relative pw-z-1 sm:pw-max-w-[270px]',
-              button: 'pw-h-11 pw-z-1',
-            }}
+            classes={
+              surface === 'filled'
+                ? {
+                    root: 'pw-w-full !pw-h-10 pw-relative pw-z-1 [&>div]:!pw-outline-none',
+                    button:
+                      '!pw-h-10 pw-z-1 !pw-border-[#E6E8EC] !pw-text-[13px] !pw-text-[#4A5567] [&_svg]:!pw-stroke-[#8B93A3] [&_svg]:!pw-stroke-2 [&_svg]:!pw-w-[14px]',
+                  }
+                : {
+                    root: 'pw-w-full !pw-h-11 pw-relative pw-z-1 sm:pw-max-w-[270px]',
+                    button: 'pw-h-11 pw-z-1',
+                  }
+            }
             name="status"
             placeholder={getPlaceholderForMultipleSelect(
               field.value,
@@ -406,6 +444,8 @@ const SmartGenericFilter = ({
             type="text"
             placeholder={filterPlaceholder ?? 'Buscar'}
             value={searchStaticValue}
+            surface={surface}
+            searchIcon={surface === 'filled'}
             onChange={(e) => setSearchStaticValue(e.target.value)}
           />
         );

@@ -43,6 +43,10 @@ export const useGetUserResaleSummary = () => {
         throw handleNetworkException(err);
       }
     },
-    { refetchOnWindowFocus: false, refetchOnMount: false }
+    {
+      enabled: Boolean(companyId) && Boolean(profile?.data?.data?.id),
+      refetchOnWindowFocus: false,
+      refetchOnMount: false,
+    }
   );
 };

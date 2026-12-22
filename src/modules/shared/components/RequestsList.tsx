@@ -1,11 +1,15 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 
-import { W3blockAPI } from "../enums/W3blockAPI";
-import { useCompanyConfig } from "../hooks/useCompanyConfig";
-import { ConfigGenericTable, FilterTableType, FormatTypeColumn, FormatFilterType } from "../interfaces/ConfigGenericTable";
-import { GenericTable } from "./GenericTable";
-import RequestItemWrapper from "./RequestItemWrapper";
-
+import { W3blockAPI } from '../enums/W3blockAPI';
+import { useCompanyConfig } from '../hooks/useCompanyConfig';
+import {
+  ConfigGenericTable,
+  FilterTableType,
+  FormatTypeColumn,
+  FormatFilterType,
+} from '../interfaces/ConfigGenericTable';
+import { GenericTable } from './GenericTable';
+import RequestItemWrapper from './RequestItemWrapper';
 
 const RequestsList = () => {
   const { companyId: tenantId } = useCompanyConfig();
@@ -57,7 +61,6 @@ const RequestsList = () => {
   const configTable: ConfigGenericTable = {
     localeItems: 'data.items',
     isLineExplansible: true,
-    filtersTitle: 'Filtre o resultado',
     expansibleComponent: (
       data: any,
       setOpenExpansible: (value: boolean) => void,
@@ -90,8 +93,6 @@ const RequestsList = () => {
     },
     tableStyles: {
       root: { width: '100%' },
-      header: '!pw-grid-cols-[18%_20%] !pw-text-black',
-      line: '!pw-grid-cols-[18%_20%] !pw-text-black',
     },
 
     columns: [
@@ -99,6 +100,7 @@ const RequestsList = () => {
         format: { type: FormatTypeColumn.TEXT },
         key: 'context.description',
         sortable: false,
+        card: 'meta',
         header: {
           label: 'Tipo',
           filter: {
@@ -127,6 +129,7 @@ const RequestsList = () => {
         },
         key: 'user.email',
         sortable: false,
+        card: 'title',
         header: {
           label: 'Usuário',
           filter: {
@@ -159,6 +162,7 @@ const RequestsList = () => {
         },
         key: 'createdAt',
         sortable: true,
+        card: 'meta',
         header: {
           label: 'Data de criação',
         },
@@ -173,10 +177,18 @@ const RequestsList = () => {
             draft: 'Rascunho',
             denied: 'Recusado',
           },
+          tones: {
+            approved: 'ok',
+            requiredReview: 'warn',
+            created: 'info',
+            draft: 'grey',
+            denied: 'bad',
+          },
         },
         key: 'status',
         initialSortParameter: 'created',
         sortable: false,
+        card: 'badge',
         header: {
           label: 'Situação',
           filter: {
@@ -197,6 +209,7 @@ const RequestsList = () => {
     <div>
       <GenericTable
         config={configTable}
+        variant="redesign"
         classes={{
           grid: {
             display: 'grid',

@@ -8,6 +8,7 @@ export * from './components/RequestsTemplate';
 export * from './components/ProductResale';
 export * from './components/StakingSummary';
 export * from './components/InternalPagesLayoutBase';
+export * from './components/ui';
 export * from './providers/userWalletsProvider';
 export * from './components/W3blockFooter';
 export * from './components/HeaderPixwaySDK';
@@ -20,3 +21,7 @@ export * from './components/GenericTable';
 export * from './interfaces/ConfigGenericTable';
 export * from './enums/W3blockAPI';
 export * from './components/GenericWalletFilter'
+export * from './components/CustomCalendar'
+export * from './components/CustomDatePicker'
+// '../withdraws' (automatic withdraws) is not exported yet: it needs Key API
+// endpoints that are not in production. Export it again when they ship.

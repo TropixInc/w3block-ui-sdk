@@ -26,7 +26,7 @@ export const useGetCompanyLoyalties = () => {
     {
       enabled:
         profile?.id != null &&
-        companyId != null &&
+        Boolean(companyId) &&
         (profile.roles.includes('superAdmin') ||
           profile.roles.includes('admin') ||
           profile.roles.includes('loyaltyOperator')),

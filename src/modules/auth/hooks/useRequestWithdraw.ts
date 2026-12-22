@@ -1,9 +1,10 @@
-import { useMutation } from "@tanstack/react-query";
-import { PixwayAPIRoutes } from "../../shared/enums/PixwayAPIRoutes";
-import { W3blockAPI } from "../../shared/enums/W3blockAPI";
-import { useAxios } from "../../shared/hooks/useAxios";
-import { useCompanyConfig } from "../../shared/hooks/useCompanyConfig";
-import { usePrivateQuery } from "../../shared/hooks/usePrivateQuery";
+import { useMutation } from '@tanstack/react-query';
+import { PixwayAPIRoutes } from '../../shared/enums/PixwayAPIRoutes';
+import { W3blockAPI } from '../../shared/enums/W3blockAPI';
+import { useAxios } from '../../shared/hooks/useAxios';
+import { useCompanyConfig } from '../../shared/hooks/useCompanyConfig';
+import { usePrivateQuery } from '../../shared/hooks/usePrivateQuery';
+
 interface Params {
   erc20ContractAddress?: string;
   erc20ChainId?: string;
@@ -32,7 +33,7 @@ export const useGetSpecificWithdrawAdmin = (id: string) => {
   const { companyId } = useCompanyConfig();
 
   return usePrivateQuery(
-    [PixwayAPIRoutes.GET_SPECIFIC_WITHDRAW_ADMIN],
+    [PixwayAPIRoutes.GET_SPECIFIC_WITHDRAW_ADMIN, id],
     () =>
       axios.get(
         PixwayAPIRoutes.GET_SPECIFIC_WITHDRAW_ADMIN.replace(
@@ -49,7 +50,7 @@ export const useGetSpecificWithdraw = (id: string) => {
   const { companyId } = useCompanyConfig();
 
   return usePrivateQuery(
-    [PixwayAPIRoutes.GET_SPECIFIC_WITHDRAW],
+    [PixwayAPIRoutes.GET_SPECIFIC_WITHDRAW, id],
     () =>
       axios.get(
         PixwayAPIRoutes.GET_SPECIFIC_WITHDRAW.replace(
@@ -67,13 +68,25 @@ export const useConcludeWithdraw = () => {
 
   return useMutation(
     [PixwayAPIRoutes.CONCLUDE_WITHDRAW],
-    (params: { receiptAssetId: string; id: string }) =>
+    // PR #697: além do comprovante, aceita confirmProviderTransfer (marca o
+    // último Pix do provedor como pagamento) e agreeAutomaticTransfer
+    // ("Pagar via Pix": paga pelo provedor do tenant, sem comprovante).
+    (params: {
+      id: string;
+      receiptAssetId?: string;
+      confirmProviderTransfer?: boolean;
+      agreeAutomaticTransfer?: boolean;
+    }) =>
       axios.patch(
         PixwayAPIRoutes.CONCLUDE_WITHDRAW.replace(
           '{companyId}',
           companyId
         ).replace('{id}', params.id),
-        { receiptAssetId: params.receiptAssetId }
+        {
+          receiptAssetId: params.receiptAssetId,
+          confirmProviderTransfer: params.confirmProviderTransfer,
+          agreeAutomaticTransfer: params.agreeAutomaticTransfer,
+        }
       )
   );
 };
