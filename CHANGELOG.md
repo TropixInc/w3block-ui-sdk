@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [2.1.1-staging.2](https://github.com/TropixInc/w3block-ui-sdk/compare/v2.1.1-staging.1...v2.1.1-staging.2) (2026-12-22)
+
+
+### Bug Fixes
+
+* **hooks:** wait for the tenant id before firing user requests ([#447](https://github.com/TropixInc/w3block-ui-sdk/issues/447)) ([a2cd4bc](https://github.com/TropixInc/w3block-ui-sdk/commit/a2cd4bcc23c027a4f8dbfe47a5eb66a9fde229c7)), closes [TropixInc/weblock-workspace#45](https://github.com/TropixInc/weblock-workspace/issues/45)
+
 ### [2.1.1-staging.1](https://github.com/TropixInc/w3block-ui-sdk/compare/v2.1.1-staging.0...v2.1.1-staging.1) (2026-12-21)
 
 ### [2.1.1-staging.0](https://github.com/TropixInc/w3block-ui-sdk/compare/v2.1.0...v2.1.1-staging.0) (2026-12-16)
