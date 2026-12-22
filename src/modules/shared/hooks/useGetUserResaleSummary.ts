@@ -42,6 +42,7 @@ export const useGetUserResaleSummary = () => {
         console.error('Erro ao buscar integrações do usuário:', err);
         throw handleNetworkException(err);
       }
-    }
+    },
+    { enabled: Boolean(companyId) && Boolean(profile?.data?.data?.id) }
   );
 };

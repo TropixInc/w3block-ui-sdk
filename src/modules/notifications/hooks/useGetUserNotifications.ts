@@ -20,7 +20,7 @@ export const useGetUserNotifications = () => {
         )
         .then((res) => res.data),
     {
-      enabled: companyId != null,
+      enabled: Boolean(companyId),
       refetchOnMount: false,
       refetchOnWindowFocus: false,
       keepPreviousData: false,

@@ -35,7 +35,8 @@ export const useCheckWhitelistByUser = (
         )
         .then((res) => res.data),
     {
-      enabled: companyId != null && data != null && enabled,
+      // `enabled` left undefined means "enabled", as it always did here.
+      enabled: Boolean(companyId) && Boolean(data?.id) && enabled !== false,
     }
   );
 };

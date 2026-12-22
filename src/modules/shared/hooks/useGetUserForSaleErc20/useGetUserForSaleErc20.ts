@@ -49,10 +49,11 @@ export const useGetUserForSaleErc20 = (enabled?: boolean) => {
       }
     },
     {
+      // `enabled` left undefined means "enabled", as it always did here.
       enabled:
-        enabled &&
-        profile?.data?.data?.id !== '' &&
-        profile?.data?.data?.id !== undefined,
+        enabled !== false &&
+        Boolean(companyId) &&
+        Boolean(profile?.data?.data?.id),
     }
   );
 };
