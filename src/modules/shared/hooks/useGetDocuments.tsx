@@ -30,7 +30,7 @@ export const useGetDocuments = (query?: QueryParams) => {
         )
         .then((res) => res.data),
     {
-      enabled: companyId != null && data != null,
+      enabled: Boolean(companyId) && Boolean(data?.id),
       refetchOnMount: false,
       refetchOnWindowFocus: false,
       keepPreviousData: false,

@@ -26,7 +26,7 @@ export const UseGetTemporaryUserCode = () => {
         )
         .then((res) => res.data),
     {
-      enabled: companyId != null && data != null,
+      enabled: Boolean(companyId) && Boolean(data?.id),
     }
   );
 };

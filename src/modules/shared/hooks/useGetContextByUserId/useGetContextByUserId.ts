@@ -39,6 +39,6 @@ export const useGetContextByUserId = ({ userId, queryOptions }: UseGetContextByU
         throw handleNetworkException(err);
       }
     },
-    { enabled: Boolean(userId) }
+    { enabled: Boolean(companyId) && Boolean(userId) }
   );
 };
